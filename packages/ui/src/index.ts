@@ -6,6 +6,10 @@ export { Modal } from "./Modal";
 export { Table } from "./Table";
 export { Tabs } from "./Tabs";
 export { ToastProvider, useToast } from "./Toast";
+export { Input } from "./Input";
+export { Label } from "./Label";
+export { Alert } from "./Alert";
+export { Skeleton } from "./Skeleton";
 
 // Layout
 export { MarketingHeader } from "./layout/MarketingHeader";

@@ -5,10 +5,10 @@ export function AdminHeader({ title, description }: { title: string; description
   const wwwUrl = process.env.NEXT_PUBLIC_WWW_URL || "http://localhost:3000";
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
   return (
-    <header className="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6">
+    <header className="flex h-16 items-center justify-between border-b border-stone-200 bg-[#fdfaf5] px-6">
       <div>
-        <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
-        {description && <p className="text-sm text-gray-500">{description}</p>}
+        <h1 className="text-xl font-semibold tracking-tight text-stone-900">{title}</h1>
+        {description && <p className="text-sm text-stone-500">{description}</p>}
       </div>
       <div className="flex items-center gap-4">
         <a href={`${appUrl}/generate`}

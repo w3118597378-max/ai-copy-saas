@@ -4,22 +4,25 @@ import * as Icons from "lucide-react";
 
 export function FeatureSection({ features }: { features: Feature[] }) {
   return (
-    <section id="features" className="border-t border-gray-100 bg-white py-20">
+    <section id="features" className="bg-white py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">强大的文案生成能力</h2>
-          <p className="mt-4 text-lg text-gray-600">从社交媒体到博客文章，Cover 你的所有营销场景</p>
+        <div className="grid gap-8 border-b border-stone-200 pb-10 lg:grid-cols-[.75fr_1.25fr]">
+          <p className="font-mono text-xs uppercase tracking-[.17em] text-primary-700">一份 brief，多个落点</p>
+          <div>
+          <h2 className="max-w-2xl text-4xl font-bold tracking-[-.04em] text-stone-950 sm:text-5xl">让创作流程，而不是空白输入框，承接你的营销工作。</h2>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-stone-600">从社交媒体到官网落地页，每份输出都带着同一份产品判断出发。</p>
+          </div>
         </div>
-        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid divide-y divide-stone-200 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {features.map((feature, index) => {
             const Icon = (Icons as any)[feature.icon.charAt(0).toUpperCase() + feature.icon.slice(1)] || Icons.Wand2;
             return (
-              <div key={index} className="group rounded-xl border border-gray-100 p-6 transition-all hover:border-primary-100 hover:shadow-md hover:shadow-primary-100/50">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 group-hover:bg-primary-100 transition-colors">
+              <div key={index} className="group px-0 py-9 lg:px-8 first:lg:pl-0 last:lg:pr-0">
+                <div className="mb-8 flex h-11 w-11 items-center justify-center rounded-full bg-[#fff1ed] text-primary-700 transition-colors group-hover:bg-primary-600 group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-500">{feature.description}</p>
+                <h3 className="text-xl font-semibold tracking-tight text-stone-900">{feature.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-stone-600">{feature.description}</p>
               </div>
             );
           })}

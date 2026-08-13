@@ -165,7 +165,7 @@ export default function GeneratePage() {
   // ============================================================
   return (
     <ProtectedRoute>
-      <div className="flex h-screen">
+      <div className="flex h-screen bg-[#fdfaf5]">
         <AppSidebar
           userName={user?.email?.split("@")[0] || "用户"}
           userPlan={userProfile?.plan || "free"}
@@ -187,7 +187,7 @@ export default function GeneratePage() {
               {/* ===== 左侧：表单 + 历史记录 ===== */}
               <div className="lg:col-span-2 space-y-6">
                 {/* 生成表单 */}
-                <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-5">
+                <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-[0_8px_24px_rgba(63,44,28,.06)]">
                   <CopyForm
                     onSubmit={handleGenerate}
                     isGenerating={generating}
@@ -207,8 +207,8 @@ export default function GeneratePage() {
                 )}
 
                 {/* ===== 历史记录面板 ===== */}
-                <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-5">
-                  <h3 className="text-sm font-semibold text-gray-900 mb-4">
+                <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-[0_8px_24px_rgba(63,44,28,.06)]">
+                  <h3 className="mb-4 text-sm font-semibold text-stone-900">
                     最近生成记录
                   </h3>
 

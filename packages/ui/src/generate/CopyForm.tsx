@@ -42,8 +42,8 @@ export function CopyForm({ onSubmit, isGenerating }: CopyFormProps) {
   };
 
   const inputClass =
-    "block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-200 outline-none transition-colors placeholder:text-gray-400";
-  const labelClass = "block text-sm font-medium text-gray-700 mb-1.5";
+    "block w-full rounded-lg border border-stone-300 bg-[#fffdfa] px-4 py-2.5 text-sm text-stone-800 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-colors placeholder:text-stone-400";
+  const labelClass = "mb-1.5 block text-sm font-medium text-stone-700";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -89,7 +89,7 @@ export function CopyForm({ onSubmit, isGenerating }: CopyFormProps) {
         <div className="space-y-2">
           {form.sellingPoints.map((point, i) => (
             <div key={i} className="flex items-center gap-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-medium text-primary-700">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-medium text-primary-800">
                 {i + 1}
               </span>
               <input
@@ -115,8 +115,8 @@ export function CopyForm({ onSubmit, isGenerating }: CopyFormProps) {
               onClick={() => updateField("channel", ch.value)}
               className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
                 form.channel === ch.value
-                  ? "border-primary-500 bg-primary-50 text-primary-700"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50"
+                  ? "border-primary-500 bg-primary-50 text-primary-800"
+                  : "border-stone-200 bg-[#fffdfa] text-stone-600 hover:border-stone-300 hover:bg-stone-50"
               }`}
             >
               {ch.label}
@@ -128,7 +128,7 @@ export function CopyForm({ onSubmit, isGenerating }: CopyFormProps) {
       <button
         type="submit"
         disabled={isGenerating}
-        className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-3 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-3 text-sm font-medium text-white shadow-[0_8px_18px_rgba(201,59,37,.22)] transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isGenerating ? (
           <>

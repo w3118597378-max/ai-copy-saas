@@ -18,7 +18,7 @@ export function Card({ className, children, padding = "md" }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-gray-200 bg-white shadow-sm",
+        "rounded-xl border border-stone-200 bg-white shadow-[0_8px_24px_rgba(63,44,28,.06)]",
         paddingStyles[padding],
         className
       )}
@@ -33,11 +33,11 @@ export function CardHeader({ className, children }: { className?: string; childr
 }
 
 export function CardTitle({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <h3 className={cn("text-lg font-semibold text-gray-900", className)}>{children}</h3>;
+  return <h3 className={cn("text-lg font-semibold tracking-tight text-stone-900", className)}>{children}</h3>;
 }
 
 export function CardDescription({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <p className={cn("text-sm text-gray-500 mt-1", className)}>{children}</p>;
+  return <p className={cn("mt-1 text-sm text-stone-500", className)}>{children}</p>;
 }
 
 export function CardContent({ className, children }: { className?: string; children: React.ReactNode }) {

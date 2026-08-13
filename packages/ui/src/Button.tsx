@@ -13,10 +13,10 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 shadow-sm",
-  secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200 active:bg-gray-300",
-  outline: "border border-gray-300 text-gray-700 hover:bg-gray-50 active:bg-gray-100",
-  ghost: "text-gray-600 hover:bg-gray-100 active:bg-gray-200",
+  primary: "bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 shadow-[0_8px_18px_rgba(201,59,37,.22)]",
+  secondary: "bg-stone-100 text-stone-900 hover:bg-stone-200 active:bg-stone-300",
+  outline: "border border-stone-300 text-stone-700 hover:bg-stone-50 active:bg-stone-100",
+  ghost: "text-stone-600 hover:bg-stone-100 active:bg-stone-200",
   danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm",
 };
 
@@ -38,7 +38,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center rounded-lg font-medium transition-colors",
+        "inline-flex items-center justify-center rounded-lg font-medium transition-colors duration-200",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
         variantStyles[variant],
