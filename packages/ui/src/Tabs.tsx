@@ -27,28 +27,30 @@ export function Tabs({ tabs, defaultTab, onChange, className, tabContent }: Tabs
 
   return (
     <div className={className}>
-      <div className="flex border-b border-gray-200">
+      <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-stone-200">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => handleTabClick(tab.id)}
+            role="tab"
+            aria-selected={activeTab === tab.id}
             className={cn(
-              "flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors border-b-2 -mb-px",
+              "-mb-px flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors",
               activeTab === tab.id
-                ? "border-primary-600 text-primary-600"
-                : "border-transparent text-gray-500 hover:text-gray-700"
+                ? "border-primary-600 text-primary-700"
+                : "border-transparent text-stone-500 hover:text-stone-800"
             )}
           >
             {tab.label}
             {tab.count !== undefined && (
-              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
+              <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-600">
                 {tab.count}
               </span>
             )}
           </button>
         ))}
       </div>
-      <div className="mt-4">{tabContent[activeTab || ""]}</div>
+      <div role="tabpanel" className="mt-4">{tabContent[activeTab || ""]}</div>
     </div>
   );
 }

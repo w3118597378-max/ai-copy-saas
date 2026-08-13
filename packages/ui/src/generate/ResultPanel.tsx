@@ -27,14 +27,14 @@ export function ResultPanel({
   };
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white shadow-sm h-full flex flex-col">
+    <div className="flex h-full flex-col rounded-xl border border-stone-200 bg-white shadow-[0_8px_24px_rgba(63,44,28,.06)]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+      <div className="flex items-center justify-between border-b border-stone-200 bg-[#fffaf4] px-5 py-4">
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary-500" />
-          <span className="text-sm font-medium text-gray-700">生成结果</span>
+          <span className="text-sm font-medium text-stone-800">生成结果</span>
           {channelLabel && (
-            <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-600">
+            <span className="rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-medium text-primary-800">
               {channelLabel}
             </span>
           )}
@@ -45,15 +45,15 @@ export function ResultPanel({
       <div className="flex-1 p-5 overflow-auto">
         {isGenerating ? (
           /* ====== Loading State ====== */
-          <div className="flex flex-col items-center justify-center py-20 text-gray-400">
+          <div className="flex flex-col items-center justify-center py-20 text-stone-400">
             <div className="relative">
               <div className="h-12 w-12 rounded-full border-2 border-primary-100 border-t-primary-600 animate-spin" />
               <Sparkles className="absolute inset-0 m-auto h-5 w-5 text-primary-400" />
             </div>
-            <p className="mt-5 text-sm font-medium text-gray-500">
-              AI 正在生成营销文案...
+            <p className="mt-5 text-sm font-medium text-stone-600">
+              AI 正在编排营销文案...
             </p>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-stone-400">
               正在分析产品信息与投放渠道
             </p>
           </div>
@@ -66,7 +66,7 @@ export function ResultPanel({
               onCopy={() => handleCopy(output.headline, "headline")}
               copied={copiedKey === "headline"}
             >
-              <h2 className="text-xl font-bold text-gray-900 leading-tight">
+              <h2 className="text-xl font-bold leading-tight text-stone-900">
                 {output.headline}
               </h2>
             </SectionCard>
@@ -77,7 +77,7 @@ export function ResultPanel({
               onCopy={() => handleCopy(output.subtitle, "subtitle")}
               copied={copiedKey === "subtitle"}
             >
-              <p className="text-base text-gray-600 leading-relaxed">
+              <p className="text-base leading-relaxed text-stone-600">
                 {output.subtitle}
               </p>
             </SectionCard>
@@ -97,7 +97,7 @@ export function ResultPanel({
             {/* 3版短文案 */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                   短文案（3 版）
                 </h3>
               </div>
@@ -105,13 +105,13 @@ export function ResultPanel({
                 {output.shortCopies.map((copy, i) => (
                   <div
                     key={i}
-                    className="group relative rounded-lg border border-gray-100 bg-gray-50/50 p-4 hover:border-gray-200 hover:bg-gray-50 transition-colors"
+                    className="group relative rounded-lg border border-stone-200 bg-[#fffdfa] p-4 hover:border-stone-300 hover:bg-[#fffaf4] transition-colors"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary-100 text-xs font-medium text-primary-700">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary-100 text-xs font-medium text-primary-800">
                         {i + 1}
                       </span>
-                      <p className="text-sm text-gray-700 leading-relaxed pr-6">
+                      <p className="text-sm text-stone-700 leading-relaxed pr-6">
                         {copy}
                       </p>
                     </div>
@@ -134,12 +134,12 @@ export function ResultPanel({
             {/* 长文案 */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                   长文案
                 </h3>
                 <button
                   onClick={() => handleCopy(output.longCopy, "long")}
-                  className="flex items-center gap-1 rounded px-2 py-1 text-xs text-gray-400 hover:text-primary-500 hover:bg-gray-50 transition-colors"
+                  className="flex items-center gap-1 rounded px-2 py-1 text-xs text-stone-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
                 >
                   {copiedKey === "long" ? (
                     <Check className="h-3 w-3 text-green-500" />
@@ -149,8 +149,8 @@ export function ResultPanel({
                   {copiedKey === "long" ? "已复制" : "复制"}
                 </button>
               </div>
-              <div className="rounded-lg border border-gray-100 bg-gray-50/50 p-4">
-                <p className="text-sm text-gray-700 leading-7 whitespace-pre-line">
+              <div className="rounded-lg border border-stone-200 bg-[#fffdfa] p-4">
+                <p className="text-sm text-stone-700 leading-7 whitespace-pre-line">
                   {output.longCopy}
                 </p>
               </div>
@@ -158,14 +158,14 @@ export function ResultPanel({
           </div>
         ) : (
           /* ====== Empty State ====== */
-          <div className="flex flex-col items-center justify-center py-20 text-gray-400">
+          <div className="flex flex-col items-center justify-center py-20 text-stone-400">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50">
               <Wand2 className="h-7 w-7 text-primary-400" />
             </div>
-            <p className="text-sm font-medium text-gray-500">
+            <p className="text-sm font-medium text-stone-600">
               等待生成文案
             </p>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="mt-1 text-xs text-stone-400">
               填写左侧表单，点击"生成文案"按钮
             </p>
           </div>
@@ -197,16 +197,16 @@ function SectionCard({
       className={`rounded-lg border p-4 ${
         highlight
           ? "border-primary-200 bg-primary-50/30"
-          : "border-gray-100 bg-gray-50/50"
+          : "border-stone-200 bg-[#fffdfa]"
       }`}
     >
       <div className="flex items-center justify-between mb-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
           {title}
         </h3>
         <button
           onClick={onCopy}
-          className="flex items-center gap-1 rounded px-2 py-1 text-xs text-gray-400 hover:text-primary-500 hover:bg-white transition-colors"
+          className="flex items-center gap-1 rounded px-2 py-1 text-xs text-stone-400 hover:text-primary-600 hover:bg-primary-50 transition-colors"
           title="复制"
         >
           {copied ? (

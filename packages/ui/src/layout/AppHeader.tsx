@@ -4,10 +4,10 @@ import { Bell, ExternalLink } from "lucide-react";
 export function AppHeader({ title, description }: { title: string; description?: string }) {
   const wwwUrl = process.env.NEXT_PUBLIC_WWW_URL || "http://localhost:3000";
   return (
-    <header className="flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6">
+    <header className="flex h-16 items-center justify-between border-b border-stone-200 bg-[#fdfaf5]/90 px-6 backdrop-blur-sm">
       <div>
-        <h1 className="text-lg font-semibold text-gray-900">{title}</h1>
-        {description && <p className="text-sm text-gray-500">{description}</p>}
+        <h1 className="text-lg font-semibold tracking-tight text-stone-900">{title}</h1>
+        {description && <p className="text-sm text-stone-500">{description}</p>}
       </div>
       <div className="flex items-center gap-4">
         <a href={wwwUrl}

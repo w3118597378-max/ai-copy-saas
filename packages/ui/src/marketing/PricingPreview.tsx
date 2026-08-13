@@ -8,11 +8,12 @@ export function PricingPreview({ plans }: { plans: Plan[] }) {
   const [isAnnual, setIsAnnual] = useState(false);
   const handleSelect = (plan: Plan) => { alert(`[Mock] 选择了 ${plan.name}，年付: ${isAnnual}`); };
   return (
-    <section id="pricing" className="border-t border-gray-100 bg-white py-20">
+    <section id="pricing" className="bg-[#f8f3ec] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">透明定价，按需选择</h2>
-          <p className="mt-4 text-lg text-gray-600">从免费到团队，找到适合你的方案</p>
+          <p className="font-mono text-xs uppercase tracking-[.17em] text-primary-700">Simple terms</p>
+          <h2 className="mt-4 text-4xl font-bold tracking-[-.04em] text-stone-950 sm:text-5xl">先开始创作，再决定速度。</h2>
+          <p className="mt-4 text-lg text-stone-600">从免费体验到稳定高频使用，选择适合你当下节奏的方案。</p>
         </div>
         <div className="mt-8 flex items-center justify-center gap-3">
           <span className={cn("text-sm", !isAnnual ? "font-semibold text-gray-900" : "text-gray-500")}>月付</span>

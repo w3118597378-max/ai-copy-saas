@@ -5,10 +5,11 @@ import { ArrowRight } from "lucide-react";
 
 export function CTASection({ appUrl = "http://localhost:3001" }: { appUrl?: string }) {
   return (
-    <section className="bg-primary-600 py-20">
+    <section className="bg-primary-600 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">准备好提升你的文案效率了吗？</h2>
+          <p className="font-mono text-xs uppercase tracking-[.17em] text-primary-100">Your next launch starts here</p>
+          <h2 className="mt-4 text-4xl font-bold tracking-[-.04em] text-white sm:text-5xl">让下一条文案，离行动更近一点。</h2>
           <p className="mt-4 text-lg text-primary-100">注册即享每日 3 次免费生成，无需信用卡</p>
           <div className="mt-10">
             <Link href={`${appUrl}/register`}>

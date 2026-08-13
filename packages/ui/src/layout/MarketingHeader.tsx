@@ -15,16 +15,16 @@ export function MarketingHeader({ appUrl = "http://localhost:3001" }: { appUrl?:
   const loginUrl = `${appUrl}/login`;
   const registerUrl = `${appUrl}/register`;
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b border-stone-200 bg-[#fdfaf5]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-white text-sm font-bold">C</div>
-          <span className="text-lg font-bold text-gray-900">CopyAI</span>
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-600 text-white text-sm font-bold shadow-[0_5px_16px_rgba(201,59,37,.28)]">C</div>
+          <span className="text-lg font-bold tracking-tight text-stone-900">CopyAI</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8">
           {NAV_ITEMS.map((item) => (
             <Link key={item.href} href={item.href}
-              className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900">{item.label}</Link>
+              className="text-sm font-medium text-stone-600 transition-colors hover:text-primary-700">{item.label}</Link>
           ))}
         </nav>
         <div className="hidden md:flex items-center gap-3">

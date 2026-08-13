@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAuth } from "@ai-copy/ui";
+import { Alert, Button, Input, Label, useAuth } from "@ai-copy/ui";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -48,31 +48,32 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 via-white to-white px-4">
+    <div className="min-h-screen bg-[#fdfaf5] px-4 py-10 sm:flex sm:items-center sm:justify-center">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 text-white text-lg font-bold">C</div>
-            <span className="text-2xl font-bold text-gray-900">CopyAI</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white shadow-[0_8px_18px_rgba(201,59,37,.22)]">C</div>
+            <span className="text-2xl font-bold tracking-tight text-stone-900">CopyAI</span>
           </Link>
           <div className="mt-2">
-            <a href={process.env.NEXT_PUBLIC_WWW_URL || "http://localhost:3000"} className="text-sm text-gray-400 hover:text-gray-600 transition-colors">
+            <a href={process.env.NEXT_PUBLIC_WWW_URL || "http://localhost:3100"} className="text-sm text-stone-400 transition-colors hover:text-primary-700">
               ← 返回官网
             </a>
           </div>
-          <h1 className="mt-6 text-2xl font-bold text-gray-900">创建账户</h1>
-          <p className="mt-2 text-gray-500">免费注册，立即开始生成文案</p>
+          <h1 className="mt-6 text-3xl font-bold tracking-tight text-stone-900">创建账户</h1>
+          <p className="mt-2 text-stone-500">免费开始，把每次营销创作放回正轨。</p>
         </div>
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-stone-200 bg-white p-8 shadow-[0_20px_60px_rgba(63,44,28,.10)]">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* 邮箱 */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">邮箱</label>
-              <input
+              <Label htmlFor="register-email">邮箱</Label>
+              <Input
+                id="register-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="mt-1.5"
                 placeholder="you@example.com"
                 required
               />
@@ -80,12 +81,13 @@ export default function RegisterPage() {
 
             {/* 密码 */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">密码</label>
-              <input
+              <Label htmlFor="register-password">密码</Label>
+              <Input
+                id="register-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="block w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                className="mt-1.5"
                 placeholder="至少 6 位字符"
                 required
                 minLength={6}
@@ -94,22 +96,22 @@ export default function RegisterPage() {
 
             {/* 错误提示 */}
             {error && (
-              <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">
+              <Alert variant="destructive">
                 {error}
-              </div>
+              </Alert>
             )}
 
             {/* 注册按钮 */}
-            <button
+            <Button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-primary-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-primary-700 disabled:opacity-50 transition-colors"
+              className="w-full"
             >
               {loading ? "注册中..." : "注册"}
-            </button>
+            </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-gray-500">
+          <p className="mt-6 text-center text-sm text-stone-500">
             已有账户？{" "}
             <Link href="/login" className="text-primary-600 hover:text-primary-700 font-medium">
               登录

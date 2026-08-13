@@ -25,7 +25,7 @@ export function Table<T>({
 }: TableProps<T>) {
   if (data.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-gray-400">
+      <div className="flex flex-col items-center justify-center py-16 text-stone-400">
         <p className="text-sm">{emptyText}</p>
       </div>
     );
@@ -35,9 +35,9 @@ export function Table<T>({
     <div className={cn("overflow-x-auto", className)}>
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-gray-200">
+          <tr className="border-b border-stone-200 bg-[#fffaf4]">
             {columns.map((col) => (
-              <th key={col.key} className={cn("px-4 py-3 font-medium text-gray-500", col.className)}>
+              <th key={col.key} scope="col" className={cn("px-4 py-3 text-xs font-medium uppercase tracking-wider text-stone-500", col.className)}>
                 {col.header}
               </th>
             ))}
@@ -45,7 +45,7 @@ export function Table<T>({
         </thead>
         <tbody>
           {data.map((item) => (
-            <tr key={keyExtractor(item)} className="border-b border-gray-100 transition-colors hover:bg-gray-50">
+            <tr key={keyExtractor(item)} className="border-b border-stone-100 transition-colors hover:bg-[#fffaf4]">
               {columns.map((col) => (
                 <td key={col.key} className={cn("px-4 py-3", col.className)}>
                   {col.render ? col.render(item) : String((item as any)[col.key] ?? "")}
